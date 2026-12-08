@@ -20,6 +20,9 @@ export const fallback: SeoFallback = {
   description: 'A restaurant website template by Apotome Archetypes.',
 }
 
+/** Staff-only pages on top of the shared private list: kept out of the sitemap and disallowed in robots.txt. */
+export const privatePrefixes = ['/queue']
+
 /**
  * The runtime SiteConfig, built from the reactive site config as it stands
  * now. The origin comes from the same variables the build used
@@ -27,5 +30,5 @@ export const fallback: SeoFallback = {
  * vite.config.ts), so the head the app applies matches the prerendered one.
  */
 export function seoSite(): SiteConfig {
-  return siteConfigFor({ tenant: siteConfig, archetype, fallback, env: import.meta.env as Record<string, unknown> })
+  return siteConfigFor({ tenant: siteConfig, archetype, fallback, env: import.meta.env as Record<string, unknown>, privatePrefixes })
 }

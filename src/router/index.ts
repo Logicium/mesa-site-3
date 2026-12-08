@@ -14,6 +14,7 @@ const router = createRouter({
     // Private: never indexed, never prerendered.
     { path: '/checkout', name: 'checkout', component: () => import('../views/CheckoutView.vue') },
     { path: '/order/:id', name: 'order', component: () => import('../views/OrderView.vue'), props: true },
+    { path: '/queue', name: 'queue', component: () => import('../views/QueueView.vue') },
     // Admin is only mounted when the platform switch is on.
     ...(PLATFORM_ENABLED ? adminRoutes : []),
     notFoundRoute,

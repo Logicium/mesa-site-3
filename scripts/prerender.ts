@@ -20,7 +20,7 @@ import { prerender } from '@apotome/archetype-shared/seo/node'
 import { buildSiteConfig, withCheckedImages } from '@apotome/archetype-shared/seo/build'
 import { publicRoutes } from '../src/routes'
 import { siteConfig } from '../src/config/site.config'
-import { archetype, fallback } from '../src/seo.site'
+import { archetype, fallback, privatePrefixes } from '../src/seo.site'
 
 const root = fileURLToPath(new URL('..', import.meta.url))
 // env files: the monorepo's shared .env.local one level up (vite.config sets
@@ -31,6 +31,6 @@ const env = {
   ...process.env,
 }
 
-const site = buildSiteConfig({ root, env, archetype, fallback, siteConfig: siteConfig as unknown as Record<string, unknown> })
+const site = buildSiteConfig({ root, env, archetype, fallback, privatePrefixes, siteConfig: siteConfig as unknown as Record<string, unknown> })
 
 await prerender({ site, routes: withCheckedImages(publicRoutes, root), root })
